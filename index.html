@@ -603,7 +603,7 @@ cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh claude codex</pre></details
     <div class="duas">
       <h2 class="tit" id="t-app">Abra e leia o que eles guardaram</h2>
       <div class="ler">
-        <p>O app para Mac mostra o que era, o que é agora, quem escreveu e quando. Para corrigir ou esquecer, fale com o agente.</p>
+        <p>O app para Mac mostra o que era, o que é agora, quem escreveu e quando. Dá para corrigir, apagar e desfazer ali mesmo. Se preferir, peça ao agente.</p>
         <p>Experimente. Passe o ok para outra pessoa e depois procure pelo Beto.</p>
       </div>
     </div>
@@ -625,7 +625,7 @@ cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh claude codex</pre></details
         <div class="app-pe"><canvas id="tela-app" aria-hidden="true"></canvas><button type="button" class="elo" id="recomeca">Recomeçar</button></div>
         <div class="app-queda" aria-hidden="true"></div>
       </div>
-      <p class="apoio">Simulação do app, ainda em protótipo, com memórias inventadas.</p>
+      <p class="apoio">Simulação do app, com memórias inventadas.</p>
     </div>
   </div>
 </section>
@@ -694,7 +694,7 @@ cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh claude codex</pre></details
     <div class="faq-lista">
       <details open id="p-burro"><summary>Memória não deixa o agente mais burro?</summary><p>Pode deixar, quando enche a conversa ou traz coisa vencida. Por isso esta começa só com títulos, limita o tamanho de cada busca e tira da busca o que você corrigiu. Se o agente trabalha melhor com ela, a gente ainda não mediu.</p></details>
       <details open><summary>Preciso pedir “procure na memória” toda vez?</summary><p>Não. A conversa já começa com o aviso, e o agente aprende a procurar quando você liga o Recall Layer. Ele pode esquecer, ou já estar com a conversa aberta quando a decisão mudou. Aí é só pedir.</p></details>
-      <details><summary>E se ele anotar bobagem?</summary><p>Vai acontecer, porque quem escolhe o que gravar é o agente. Tudo o que entrou aparece no app, com autor e data. Viu bobagem? Mande corrigir ou esquecer. Se a nota veio de um arquivo, a correção é feita nele. Há também uma lista do que vale olhar de novo: o que venceu, o que parece repetido e o que nunca foi usado. Para apagar até o histórico, há um comando.</p></details>
+      <details><summary>E se ele anotar bobagem?</summary><p>Vai acontecer, porque quem escolhe o que gravar é o agente. Tudo o que entrou aparece no app, com autor e data. Viu bobagem? Corrija ou apague no app, ou mande o agente fazer. Se a nota veio de um arquivo, a correção é feita nele. Há também uma lista do que vale olhar de novo: o que venceu, o que parece repetido e o que nunca foi usado. Para apagar até o histórico, há um comando.</p></details>
       <details><summary>Isso vai comer meus tokens?</summary><p>Um pouco, com limite. Token é a medida do que o agente lê e escreve. O aviso do começo tem pouco mais de meia página, e as instruções das ferramentas somam umas 4 mil letras. Uma busca comum traz até uns 1.500 tokens; a que olha o histórico, até uns 4.000. Abrir uma nota inteira gasta o tamanho dela. Nada entra na conversa a cada mensagem. Numa conversa longa, o agente pensa no que vale guardar, no máximo três vezes, e dá para desligar. Um comando mostra quantos tokens cada memória gastou. Economia a gente não mediu, então não promete.</p></details>
       <details><summary>Preciso largar o CLAUDE.md ou desligar a memória do Claude?</summary><p>Não. O CLAUDE.md continua sendo o lugar das suas instruções, e o Recall Layer não mexe nele. O que o Claude Code grava na memória dele entra aqui também, e o Codex passa a achar. Só que essas notas, e as que você trouxer de uma pasta, se corrigem no arquivo de origem. Se o Codex não conseguir, peça ao Claude Code.</p></details>
       <details><summary>Alguma coisa sai do meu computador?</summary><p>Pelo Recall Layer, não. Mas o que o agente lê na memória entra na conversa, e a conversa vai para a empresa dele, como tudo o que você escreve ali.</p></details>
