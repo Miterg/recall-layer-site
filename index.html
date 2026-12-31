@@ -334,7 +334,7 @@ html:not(.js) .porque{padding-bottom:80px}html:not(.js) .confira .ler>.saida{mar
       <p class="chamada">Memória para Claude Code e Codex</p>
       <h1 id="t-ab">Explique uma vez. <span class="frase-2">Seus agentes lembram.</span></h1>
       <p class="ab-p">O Recall Layer guarda o que você combina com o seu agente de IA e leva para a próxima conversa. O que você conta ao Claude Code, o Codex também fica sabendo. Mudou de ideia? Avise um só.</p>
-      <p class="acoes"><a class="botao" href="#instalar">Instalar</a><a class="elo" href="#como-funciona">Ver como funciona</a></p>
+      <p class="acoes"><a class="botao" href="#instalar">Instalar</a><a class="elo" href="#focus">Baixar Focus Layer</a></p>
       <p class="apoio">Fica num arquivo no seu computador. Sem conta e sem servidor.</p>
     </div>
   </section>
@@ -384,7 +384,7 @@ html:not(.js) .porque{padding-bottom:80px}html:not(.js) .confira .ler>.saida{mar
     <div class="inst">
       <div class="inst-lado">
         <h2 class="tit" id="t-inst">Instale pelo seu agente</h2>
-        <p>Escolha onde você trabalha, copie o pedido e cole numa conversa. O agente instala, confere e pergunta antes de trazer suas notas.</p>
+        <p>No Linux x64, copie o pedido e cole no agente. A versão de teste guarda as notas neste computador, separadas de instalações anteriores. <a class="elo" href="#focus">Quero testar o Focus ↓</a></p>
         <p class="chamada" id="q-inst">Onde você usa agentes?</p>
         <div class="abas abas-inst" role="tablist" aria-labelledby="q-inst">
           <button type="button" role="tab" id="aba-claude" data-aba="claude" data-onde="no Claude Code" aria-controls="painel-claude" aria-selected="true">Claude Code</button>
@@ -399,74 +399,59 @@ html:not(.js) .porque{padding-bottom:80px}html:not(.js) .confira .ler>.saida{mar
           <button type="button" class="botao copiar" id="copiar">Copiar o pedido</button>
           <p class="copiou" role="status"></p>
         </div>
-        <p class="provisorio apoio" data-provisorio="acesso-fechado">O código ainda está em acesso fechado. Por enquanto, o pedido só funciona para quem foi convidado.</p>
+        <p class="apoio">Teste público via MCP · Linux x64 com glibc 2.36+, SQLite 3.43+ e curl. Sem Docker ou conta no GitHub. No celular, <a href="#demonstracao">veja a demonstração</a>.</p>
         <div class="pilha">
-          <div class="pedido aberto" role="tabpanel" id="painel-claude" aria-labelledby="aba-claude" tabindex="0"><pre class="cod" data-pedido="claude-code">Instale o Recall Layer neste computador. É a memória que o Claude Code e o Codex dividem, num arquivo só, no meu computador.
+          <div class="pedido aberto" role="tabpanel" id="painel-claude" aria-labelledby="aba-claude" tabindex="0"><pre class="cod" data-pedido="claude-code">Instale o Recall Layer via MCP no Linux x64. Confira o script antes de executar.
 
-1. Baixe: git clone https://github.com/Miterg/recall-layer ~/recall-layer
-2. Instale: cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh claude
-3. Se o comando codex existir aqui, pergunte se quero ligar nele também. Se eu quiser, rode de novo com "claude codex" no fim.
-4. Leia o que o "recall doutor" mostrou no fim da instalação e resolva o que faltar com o comando que ele indicar.
-5. Pergunte se quero trazer o que o Claude Code já guardou. Só com o meu sim, rode: recall importar
+curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- claude
 
-Não apague nada. Se precisar de sudo, me mostre o comando antes.
-No fim, diga em poucas linhas o que instalou e me lembre de abrir uma conversa nova.
-</pre><p class="pedido-nota">Depois de instalar, abra uma conversa nova. É nela que a memória começa a valer.</p></div>
-          <div class="pedido" role="tabpanel" id="painel-codex" aria-labelledby="aba-codex" tabindex="0"><pre class="cod" data-pedido="codex">Instale o Recall Layer neste computador. É a memória que o Claude Code e o Codex dividem, num arquivo só, no meu computador.
+Preserve qualquer configuração existente. Não importe dados nem use sudo. Avise quando eu puder reabrir o agente.</pre><p class="pedido-nota">Depois de reabrir, peça para guardar a cor de teste “azul”. Em outra conversa do mesmo projeto, pergunte qual foi a cor.</p></div>
+          <div class="pedido" role="tabpanel" id="painel-codex" aria-labelledby="aba-codex" tabindex="0"><pre class="cod" data-pedido="codex">Instale o Recall Layer via MCP no Linux x64. Confira o script antes de executar.
 
-1. Baixe: git clone https://github.com/Miterg/recall-layer ~/recall-layer
-2. Instale: cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh codex
-3. Se o comando claude existir aqui, pergunte se quero ligar nele também. Se eu quiser, rode de novo com "claude codex" no fim.
-4. Leia o que o "recall doutor" mostrou no fim da instalação e resolva o que faltar com o comando que ele indicar.
-5. Pergunte se quero trazer o que o Claude Code já guardou. Só com o meu sim, rode: recall importar
+curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- codex
 
-Não apague nada. Se precisar de sudo, me mostre o comando antes.
-No fim, diga em poucas linhas o que instalou e me lembre de aprovar o Recall Layer em /hooks e abrir uma conversa nova.
-</pre><p class="pedido-nota">Depois de instalar, aprove em /hooks e abra uma conversa nova.</p></div>
-          <div class="pedido" role="tabpanel" id="painel-t3" aria-labelledby="aba-t3" tabindex="0"><pre class="cod" data-pedido="t3-code">Instale o Recall Layer neste computador. É a memória que o Claude Code e o Codex dividem, num arquivo só, no meu computador.
+Preserve qualquer configuração existente. Não importe dados nem use sudo. Avise quando eu puder reabrir o agente.</pre><p class="pedido-nota">Depois de reabrir, peça para guardar a cor de teste “azul”. Em outra conversa do mesmo projeto, pergunte qual foi a cor.</p></div>
+          <div class="pedido" role="tabpanel" id="painel-t3" aria-labelledby="aba-t3" tabindex="0"><pre class="cod" data-pedido="t3-code">Instale o Recall Layer via MCP no Linux x64. Confira o script antes de executar.
 
-1. Baixe: git clone https://github.com/Miterg/recall-layer ~/recall-layer
-2. Veja quais destes comandos existem aqui: claude, codex. Uso os dois pelo T3 Code.
-3. Instale nos que existirem: cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh claude codex
-4. Leia o que o "recall doutor" mostrou no fim da instalação e resolva o que faltar com o comando que ele indicar.
-5. Pergunte se quero trazer o que o Claude Code já guardou. Só com o meu sim, rode: recall importar
+curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- manual
 
-Não apague nada. Se precisar de sudo, me mostre o comando antes.
-No fim, diga em poucas linhas o que instalou e me lembre de abrir uma conversa nova. Se instalou no Codex, me lembre também de rodar codex num terminal e aprovar o Recall Layer em /hooks.
-</pre><p class="pedido-nota">O T3 Code abre o Claude Code e o Codex que você já tem. Instalou neles, vale aqui também.</p></div>
-          <div class="pedido" role="tabpanel" id="painel-ade" aria-labelledby="aba-ade" tabindex="0"><pre class="cod" data-pedido="outro-ade">Instale o Recall Layer neste computador. É a memória que o Claude Code e o Codex dividem, num arquivo só, no meu computador.
+Use o caminho e o argumento que o instalador imprimir para cadastrar o servidor MCP recall nas configurações do agente. Se já existir, preserve o cadastro. Não importe dados nem use sudo. Avise quando eu puder reabrir o agente.</pre><p class="pedido-nota">Depois de reabrir, peça para guardar a cor de teste “azul”. Em outra conversa do mesmo projeto, pergunte qual foi a cor.</p></div>
+          <div class="pedido" role="tabpanel" id="painel-ade" aria-labelledby="aba-ade" tabindex="0"><pre class="cod" data-pedido="outro-ade">Instale o Recall Layer via MCP no Linux x64. Confira o script antes de executar.
 
-1. Baixe: git clone https://github.com/Miterg/recall-layer ~/recall-layer
-2. Veja quais destes comandos existem aqui: claude, codex. Uso os dois por um ADE, um programa que abre vários agentes na mesma janela.
-3. Instale nos que existirem: cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh claude codex
-4. Leia o que o "recall doutor" mostrou no fim da instalação e resolva o que faltar com o comando que ele indicar.
-5. Pergunte se quero trazer o que o Claude Code já guardou. Só com o meu sim, rode: recall importar
+curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- manual
 
-Não apague nada. Se precisar de sudo, me mostre o comando antes.
-No fim, diga em poucas linhas o que instalou e me lembre de abrir uma conversa nova. Se instalou no Codex, me lembre também de rodar codex num terminal e aprovar o Recall Layer em /hooks.
-</pre><p class="pedido-nota">ADE é o programa que abre vários agentes na mesma janela, como Conductor e Superset. Se o seu usa o Claude Code ou o Codex do seu computador, o pedido é este. Ainda não testamos em cada um.</p></div>
-          <div class="pedido" role="tabpanel" id="painel-outro" aria-labelledby="aba-outro" tabindex="0"><pre class="cod" data-pedido="outro-agente">Instale o Recall Layer neste computador. É uma memória para agentes de IA, num arquivo só, no meu computador.
+Use o caminho e o argumento que o instalador imprimir para cadastrar o servidor MCP recall nas configurações do agente. Se já existir, preserve o cadastro. Não importe dados nem use sudo. Avise quando eu puder reabrir o agente.</pre><p class="pedido-nota">Depois de reabrir, peça para guardar a cor de teste “azul”. Em outra conversa do mesmo projeto, pergunte qual foi a cor.</p></div>
+          <div class="pedido" role="tabpanel" id="painel-outro" aria-labelledby="aba-outro" tabindex="0"><pre class="cod" data-pedido="outro-agente">Instale o Recall Layer via MCP no Linux x64. Confira o script antes de executar.
 
-1. Baixe: git clone https://github.com/Miterg/recall-layer ~/recall-layer
-2. Instale só o comando: cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh
-3. Ligue o servidor MCP na sua configuração, valendo para todos os projetos. O comando é ~/.local/bin/recall, com o caminho completo, e o argumento é mcp. Ele conversa por entrada e saída padrão (stdio), sem porta.
-4. Confira: grave uma memória de teste, procure por ela e depois apague só essa.
+curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- manual
 
-Não apague mais nada. Se precisar de sudo, me mostre o comando antes.
-No fim, diga em poucas linhas o que instalou e me lembre de reiniciar você para a memória aparecer.
-</pre><p class="pedido-nota">Para Cursor, Gemini CLI e outros que aceitam MCP. Ele procura e grava, mas fica sem o resumo do começo e sem a regra antes do comando. Ainda não testamos.</p></div>
+Use o caminho e o argumento que o instalador imprimir para cadastrar o servidor MCP recall nas configurações do agente. Se já existir, preserve o cadastro. Não importe dados nem use sudo. Avise quando eu puder reabrir o agente.</pre><p class="pedido-nota">Depois de reabrir, peça para guardar a cor de teste “azul”. Em outra conversa do mesmo projeto, pergunte qual foi a cor.</p></div>
         </div>
       </div>
     </div>
     <div class="duas inst-pe">
-      <details class="nota"><summary>Prefiro instalar eu mesmo</summary><pre class="cod">git clone https://github.com/Miterg/recall-layer ~/recall-layer
-cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh claude codex</pre></details>
-      <div class="ler">
-        <p><b>E o app para Mac?</b> Vem no mesmo código. Depois de instalar, peça ao agente: “monte o app da pasta recall-layer/app”. Ele precisa das ferramentas do Xcode.</p>
-        <p>Para Mac com Apple Silicon e macOS 15 ou mais novo, e para Linux, só com o comando. Windows ainda não.</p>
-      </div>
-    </div>
-  </div>
+      <details class="nota"><summary>Prefiro instalar pelo terminal</summary>
+<p>Codex</p><pre class="cod">curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- codex</pre>
+<p>Claude Code</p><pre class="cod">curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- claude</pre>
+<p><a href="/download/recall/recall-0.11.0-linux-x86_64.tar.gz">Baixar Recall 0.11.0 para Linux x64</a> · <a href="/download/recall/SHA256SUMS">SHA-256</a></p></details>
+<div class="ler"><p>Este teste permite gravar e buscar pelo agente. Os lembretes automáticos e o app gráfico do Mac ficam de fora. Ainda não há pacote público do Recall para Mac ou Windows.</p></div>
+</div></div></section>
+<section class="cap folha" id="focus" data-paleta="enxofre" aria-labelledby="titulo-focus">
+<div class="miolo"><h2 class="tit" id="titulo-focus">Focus Layer</h2>
+<p class="chamada">Encontre a falha sem ler o log inteiro.</p>
+<p><a class="elo" href="https://focuslayer.online/pt/#demo">Ver a demonstração ↗</a> · <a class="elo" href="#instalar">Instalar o Recall ↑</a></p>
+<div class="duas inst-pe"><div class="ler"><h3>Mac ou Linux</h3>
+<p>Escolha seu agente e cole o comando no terminal. Reabra o agente depois da instalação.</p>
+<p>Codex</p><pre class="cod">curl -fsSL https://recalllayer.online/download/focus/install.sh | sh -s -- codex</pre>
+<p>Claude Code</p><pre class="cod">curl -fsSL https://recalllayer.online/download/focus/install.sh | sh -s -- claude</pre>
+<p>Outros clientes MCP</p><pre class="cod">curl -fsSL https://recalllayer.online/download/focus/install.sh | sh -s -- manual</pre>
+<p><a href="/download/focus/focus-mac-arm64.tar.gz">Mac Apple Silicon · macOS 15+</a> · <a href="/download/focus/focus-linux-x64.tar.gz">Linux x64 · glibc 2.38+ e SQLite FTS5</a></p>
+<p>No Mac, o filtro funciona sem a nova memória temporária.</p></div>
+<div class="ler"><h3>Windows 10 ou 11 x64</h3>
+<p><a class="elo" href="/download/focus/focus-windows-x64.zip">Baixar ZIP para Windows ↓</a></p>
+<p>Extraia tudo em uma pasta permanente. Abra Install-Windows.cmd, escolha seu agente e reinicie-o. Executável sem assinatura, testado no Wine. Falta confirmar em um PC Windows.</p>
+<h3>Como testar</h3><p>Peça ao agente para usar context_process com um teste aprovado e uma falha. Confira se a falha aparece e se o contador process aumenta em context_stats na mesma conexão.</p>
+<p><a href="/download/focus/SHA256SUMS">Verificar os arquivos com SHA-256</a></p></div></div></div>
 </section>
 
 <div class="cena" id="cena-beto">
@@ -675,7 +660,7 @@ cd ~/recall-layer &amp;&amp; ferramentas/instalar.sh claude codex</pre></details
     <div class="q1"><h3 class="chamada">Serve se você</h3><ul><li>usa Claude Code, Codex ou os dois todo dia</li><li>muda de ideia no meio do projeto</li><li>já desligou uma memória porque ela lembrava errado</li></ul></div>
     <div class="q2"><h3 class="chamada">Ainda não serve se você</h3><ul><li>precisa da memória em dois computadores ou com a equipe</li><li>usa Windows</li><li>usa outro agente, como Cursor ou Gemini: só testamos com Claude Code e Codex</li><li>quer tudo gravado sem depender do agente</li></ul></div>
   </div>
-  <div class="miolo quem-pe"><p>O app pede Mac com Apple Silicon e macOS 15 ou mais novo. No Linux, funciona o comando.</p></div>
+  <div class="miolo quem-pe"><p>O teste público do Recall está disponível para Linux x64. O app de Mac mostrado nesta página ainda não acompanha o download.</p></div>
 </section>
 
 <section class="cap folha faq" id="perguntas" data-paleta="enxofre" aria-labelledby="t-faq">
