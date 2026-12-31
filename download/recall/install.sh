@@ -13,7 +13,7 @@ if [ "$client" != manual ]; then
  fi
 fi
 case "$(uname -s)-$(uname -m)" in
- Linux-x86_64) file=recall-0.11.0-linux-x86_64.tar.gz; sha=e3acf55c83406ea9ed35cbb6ddfb93c07fcbda572c5578f485bddf1397b8426f;;
+ Linux-x86_64) file=recall-0.12.0-linux-x86_64.tar.gz; sha=bb4617fa5517ab2761ca5ddc8b9d51767b974613aa750b7a3102a935349179f9;;
  *) echo "Sistema incompatível. / Unsupported platform." >&2; exit 1;;
 esac
 root="$HOME/.local/share/$name-native"
