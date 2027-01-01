@@ -5,9 +5,10 @@ cd "$(dirname "$0")/.."
 t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT
 for app in recall focus; do
+  [[ $# == 0 || $1 == "$app" ]] || continue
   d="download/$app"
-  (cd "$d" && grep -E '  (recall-0.12.0-linux-x86_64|focus-(linux-x64|mac-arm64))\.tar.gz$' SHA256SUMS | sha256sum -c -)
-  for f in "$d"/{recall-0.12.0-linux-x86_64,focus-linux-x64,focus-mac-arm64}.tar.gz; do
+  (cd "$d" && grep -E '  (recall-0.12.2-linux-x86_64|focus-(linux-x64|mac-arm64))\.tar.gz$' SHA256SUMS | sha256sum -c -)
+  for f in "$d"/{recall-0.12.2-linux-x86_64,focus-linux-x64,focus-mac-arm64}.tar.gz; do
     [[ -f "$f" ]] || continue
     nome=$(basename "$f" .tar.gz)
     p="$t/$nome"
