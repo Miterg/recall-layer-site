@@ -10,8 +10,8 @@ case "$client" in
  *) echo "Cliente desconhecido. Use auto ou manual." >&2; exit 2;;
 esac
 case "$(uname -s)-$(uname -m)" in
- Darwin-arm64) file=Recall-0.12.0-macOS-arm64.zip; sha=bc345ba0c5a8dfe9bfb2bfb4b29facc06ad41056b5c089279dc3e6e9a7396898;;
- Linux-x86_64) file=recall-0.12.0-linux-x86_64-completo.tar.gz; sha=6c9e40ff344da6de39080d62c23a18df63ba9de5b585d72327669a7cf4ed99a9;;
+ Darwin-arm64) file=Recall-0.12.2-macOS-arm64.zip; sha=24a153e7bff460004f6e20104f40471e6883ee2fa9bb4e11763859ed1064133f;;
+ Linux-x86_64) file=recall-0.12.2-linux-x86_64-completo.tar.gz; sha=fa307341a15f0ab2aaac3d1cd32b3965e66369df09de8fd298a3c4c4bf3f3d69;;
  *) echo "Sistema incompatível. / Unsupported platform." >&2; exit 1;;
 esac
 root="$HOME/.local/share/$name-native"

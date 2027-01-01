@@ -22,11 +22,18 @@ for app in recall focus; do
  if CORROMPER=1 sh "$SITE/download/$app/install.sh"; then exit 1; fi
  sh "$SITE/download/$app/install.sh" manual
 done
+tar xzf "$SITE/download/recall/recall-0.12.0-linux-x86_64-completo.tar.gz"
+./recall-0.12.0-linux-x86_64/Instalar.command antigravity
+test "$(.local/bin/recall --version)" = 0.12.0
+.local/bin/recall gravar "Teste de continuidade" --em geral
 for i in 1 2; do
  for app in recall focus; do sh "$SITE/download/$app/install.sh" auto; done
  sha256sum .gemini/config/{mcp_config,hooks}.json .config/opencode/opencode.json .claude/settings.json .codex/{config.toml,hooks.json} > "$i"
 done
 diff 1 2
+test "$(.local/bin/recall --version)" = 0.12.2
+test "$(.local/share/recall-native/motor.*/recall.anterior --version)" = 0.12.0
+.local/bin/recall continuidade | grep 'Teste de continuidade'
 python3 - <<'PY'
 import json,subprocess,shlex
 from pathlib import Path

@@ -10,8 +10,8 @@ fi
 ./recall --version
 bin="$HOME/.local/bin"
 mkdir -p "$bin"
+root="$HOME/.local/share/recall-native"
 if [ ! -e "$bin/recall" ] && [ ! -L "$bin/recall" ]; then
-  root="$HOME/.local/share/recall-native"
   mkdir -p "$root"
   dir=$(mktemp -d "$root/motor.XXXXXXXX")
   cp ./recall "$dir/recall"
@@ -25,7 +25,30 @@ LAUNCH
   chmod 700 "$dir/cli"
   ln "$dir/cli" "$bin/recall"
 else
-  echo "Mantive o Recall instalado em $bin/recall."
+  # Só troque o motor ligado ao lançador deste pacote. Mantenha banco e caminho.
+  for dir in "$root"/motor.*; do
+    [ ! -L "$dir" ] && [ ! -L "$bin/recall" ] && [ "$bin/recall" -ef "$dir/cli" ] || continue
+    [ -f "$dir/recall" ] && [ ! -L "$dir/recall" ] || exit 1
+    cmp -s ./recall "$dir/recall" && break
+    atual=$(sha256sum < "$dir/recall")
+    case "${atual%% *}" in
+      dc3395cfa8d8a4ed268403c15831ad3ce1074054f00bab0e027347dbebb35993)
+        [ ! -e "$dir/recall.anterior" ] && [ ! -L "$dir/recall.anterior" ] || {
+          echo "Cópia anterior existente. Use recall atualizar." >&2; exit 1; }
+        tmp=$(mktemp -d "$dir/.atualizar.XXXXXXXX")
+        trap 'rm -rf "$tmp"' EXIT
+        cp ./recall "$tmp/novo"
+        chmod 700 "$tmp/novo"
+        cp "$dir/recall" "$tmp/anterior"
+        mv -f "$tmp/anterior" "$dir/recall.anterior"
+        mv -f "$tmp/novo" "$dir/recall"
+        rmdir "$tmp"
+        trap - EXIT ;;
+      *) echo "Motor diferente preservado. Use recall atualizar." >&2; exit 1 ;;
+    esac
+    break
+  done
+  echo "Recall em $bin/recall."
   "$bin/recall" --version
 fi
 RECALL_PASTA="$bin" exec python3 -I integrar.pyz "$@"
