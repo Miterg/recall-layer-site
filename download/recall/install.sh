@@ -10,6 +10,7 @@ case "$client" in
  *) echo "Cliente desconhecido. Use auto ou manual." >&2; exit 2;;
 esac
 case "$(uname -s)-$(uname -m)" in
+ Darwin-arm64) file=Recall-0.12.0-macOS-arm64.zip; sha=bc345ba0c5a8dfe9bfb2bfb4b29facc06ad41056b5c089279dc3e6e9a7396898;;
  Linux-x86_64) file=recall-0.12.0-linux-x86_64-completo.tar.gz; sha=6c9e40ff344da6de39080d62c23a18df63ba9de5b585d72327669a7cf4ed99a9;;
  *) echo "Sistema incompatível. / Unsupported platform." >&2; exit 1;;
 esac
@@ -22,11 +23,15 @@ if command -v sha256sum >/dev/null; then hash=$(sha256sum <"$tmp/pkg")
 else hash=$(shasum -a 256 <"$tmp/pkg"); fi
 [ "${hash%% *}" = "$sha" ] || { echo 'Download inválido. / Checksum failed.' >&2; exit 1; }
 mkdir "$tmp/unpack"
-tar -xzf "$tmp/pkg" -C "$tmp/unpack"
+installer=Instalar.command
+case "$file" in
+ *.zip) unzip -q "$tmp/pkg" -d "$tmp/unpack"; installer=install.command;;
+ *) tar -xzf "$tmp/pkg" -C "$tmp/unpack";;
+esac
 set -- "$tmp/unpack/"*
-[ "$#" = 1 ] && [ -f "$1/Instalar.command" ] || exit 1
-if [ "$client" = auto ]; then exec_dir=$1; "$exec_dir/Instalar.command"; exit; fi
-if [ "$client" != manual ]; then "$1/Instalar.command" "$client"; exit; fi
+[ "$#" = 1 ] && [ -f "$1/$installer" ] || exit 1
+if [ "$client" = auto ]; then exec_dir=$1; "$exec_dir/$installer"; exit; fi
+if [ "$client" != manual ]; then "$1/$installer" "$client"; exit; fi
 dir="$root/$sha"
 if [ -e "$dir" ]; then
  cmp "$1/$app" "$dir/$app" || exit 1
