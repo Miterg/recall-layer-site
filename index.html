@@ -399,14 +399,14 @@ html:not(.js) .porque{padding-bottom:80px}html:not(.js) .confira .ler>.saida{mar
           <button type="button" class="botao copiar" id="copiar">Copiar o pedido</button>
           <p class="copiou" role="status"></p>
         </div>
-        <p class="apoio">Teste público via MCP · Linux x64 com glibc 2.36+, SQLite 3.43+ e curl. Sem Docker ou conta no GitHub. No celular, <a href="#demonstracao">veja a demonstração</a>.</p>
+        <p class="apoio">Linux x64 com glibc 2.36+, SQLite 3.43+, Python 3.9+ e curl. Sem Docker ou conta no GitHub. No celular, <a href="#demonstracao">veja a demonstração</a>.</p>
         <div class="pilha">
-          <div class="pedido aberto" role="tabpanel" id="painel-claude" aria-labelledby="aba-claude" tabindex="0"><pre class="cod" data-pedido="claude-code">Instale o Recall Layer via MCP no Linux x64. Confira o script antes de executar.
+          <div class="pedido aberto" role="tabpanel" id="painel-claude" aria-labelledby="aba-claude" tabindex="0"><pre class="cod" data-pedido="claude-code">Instale o Recall Layer com MCP, skills e ganchos no Linux x64. Confira o script antes de executar.
 
 curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- claude
 
 Preserve qualquer configuração existente. Não importe dados nem use sudo. Avise quando eu puder reabrir o agente.</pre><p class="pedido-nota">Depois de reabrir, peça para guardar a cor de teste “azul”. Em outra conversa do mesmo projeto, pergunte qual foi a cor.</p></div>
-          <div class="pedido" role="tabpanel" id="painel-codex" aria-labelledby="aba-codex" tabindex="0"><pre class="cod" data-pedido="codex">Instale o Recall Layer via MCP no Linux x64. Confira o script antes de executar.
+          <div class="pedido" role="tabpanel" id="painel-codex" aria-labelledby="aba-codex" tabindex="0"><pre class="cod" data-pedido="codex">Instale o Recall Layer com MCP, skills e ganchos no Linux x64. Confira o script antes de executar.
 
 curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- codex
 
@@ -431,21 +431,23 @@ Use o caminho e o argumento que o instalador imprimir para cadastrar o servidor 
     </div>
     <div class="duas inst-pe">
       <details class="nota"><summary>Prefiro instalar pelo terminal</summary>
+<p>Claude Code, Codex, Gemini CLI, Antigravity e OpenCode</p><pre class="cod">curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- auto</pre>
 <p>Codex</p><pre class="cod">curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- codex</pre>
 <p>Claude Code</p><pre class="cod">curl -fsSL https://recalllayer.online/download/recall/install.sh | sh -s -- claude</pre>
-<p><a href="/download/recall/recall-0.12.0-linux-x86_64.tar.gz">Baixar Recall 0.12.0 para Linux x64</a> · <a href="/download/recall/SHA256SUMS">SHA-256</a></p></details>
-<div class="ler"><p>Este teste permite gravar e buscar pelo agente. Os lembretes automáticos e o app gráfico do Mac ficam de fora. Ainda não há pacote público do Recall para Mac ou Windows.</p></div>
+<p><a href="/download/recall/recall-0.12.0-linux-x86_64-completo.tar.gz">Baixar Recall 0.12.0 para Linux x64</a> · <a href="/download/recall/SHA256SUMS">SHA-256</a></p></details>
+<div class="ler"><p>Extraia o pacote e execute <code>./Instalar.command</code> para configurar os agentes detectados. No Codex, confira e aprove os ganchos em <code>/hooks</code>. Ainda não há pacote público do Recall para Mac ou Windows.</p></div>
 </div></div></section>
 <section class="cap folha" id="focus" data-paleta="enxofre" aria-labelledby="titulo-focus">
 <div class="miolo"><h2 class="tit" id="titulo-focus">Focus Layer</h2>
 <p class="chamada">Encontre a falha sem ler o log inteiro.</p>
 <p><a class="elo" href="https://focuslayer.online/pt/#demo">Ver a demonstração ↗</a> · <a class="elo" href="#instalar">Instalar o Recall ↑</a></p>
 <div class="duas inst-pe"><div class="ler"><h3>Mac ou Linux</h3>
-<p>Escolha seu agente e cole o comando no terminal. Reabra o agente depois da instalação.</p>
+<p>Com Python 3.9+, execute <code>./Instalar.command</code> na pasta extraída ou use o terminal. O Claude Code filtra saídas de Bash. Outros agentes recebem orientação automática. No Codex, confira <code>/hooks</code> e reabra o agente.</p>
+<p>Claude Code, Codex, Gemini CLI, Antigravity e OpenCode</p><pre class="cod">curl -fsSL https://recalllayer.online/download/focus/install.sh | sh -s -- auto</pre>
 <p>Codex</p><pre class="cod">curl -fsSL https://recalllayer.online/download/focus/install.sh | sh -s -- codex</pre>
 <p>Claude Code</p><pre class="cod">curl -fsSL https://recalllayer.online/download/focus/install.sh | sh -s -- claude</pre>
 <p>Outros clientes MCP</p><pre class="cod">curl -fsSL https://recalllayer.online/download/focus/install.sh | sh -s -- manual</pre>
-<p><a href="/download/focus/focus-mac-arm64.tar.gz">Mac Apple Silicon · macOS 15+</a> · <a href="/download/focus/focus-linux-x64.tar.gz">Linux x64 · glibc 2.38+ e SQLite FTS5</a></p>
+<p><a href="/download/focus/focus-mac-arm64-completo.tar.gz">Mac Apple Silicon · macOS 15+</a> · <a href="/download/focus/focus-linux-x64-completo.tar.gz">Linux x64 · glibc 2.38+ e SQLite FTS5</a></p>
 <p>No Mac, o filtro funciona sem a nova memória temporária.</p></div>
 <div class="ler"><h3>Windows 10 ou 11 x64</h3>
 <p><a class="elo" href="/download/focus/focus-windows-x64.zip">Baixar ZIP para Windows ↓</a></p>

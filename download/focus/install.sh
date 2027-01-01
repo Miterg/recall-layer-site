@@ -4,17 +4,15 @@ umask 077
 app=focus
 name=focus-layer
 mode=session
-client=${1:-codex}
-case "$client" in codex|claude|gemini|manual) ;; *) echo 'Use codex, claude, gemini ou manual.' >&2; exit 2;; esac
-if [ "$client" != manual ]; then
- command -v "$client" >/dev/null || { echo "Instale $client primeiro. / Install $client first." >&2; exit 1; }
- if "$client" mcp get "$name" >/dev/null 2>&1; then
-   echo "$name já configurado. / Already configured. $client mcp get $name" >&2; exit 1
- fi
-fi
+client=${1:-auto}
+case "$client" in
+ auto|codex|claude|gemini|antigravity|opencode|manual) ;;
+ cursor) ;;
+ *) echo "Cliente desconhecido. Use auto ou manual." >&2; exit 2;;
+esac
 case "$(uname -s)-$(uname -m)" in
- Darwin-arm64) file=focus-mac-arm64.tar.gz; sha=79e3dcfaf4c31e52a332dd1c8dc5a1fefd8fda4c6c0641c7492cd343b92880b0; mode=mcp;;
- Linux-x86_64) file=focus-linux-x64.tar.gz; sha=0dc11123ef2397a86ec2f70ca77087ed9e0d391969b09359c5ce84a6962ed7e0;;
+ Darwin-arm64) file=focus-mac-arm64-completo.tar.gz; sha=a3add3a261b62879e29d67bd576d70fa21aebfaacacd0d7357e973353f0395be; mode=mcp;;
+ Linux-x86_64) file=focus-linux-x64-completo.tar.gz; sha=3bd0ca1887cdeebe9e44a1534d7a71392d369aeeabdca1e1c9f7c3e77fdf610d;;
  *) echo "Sistema incompatível. / Unsupported platform." >&2; exit 1;;
 esac
 root="$HOME/.local/share/$name-native"
@@ -27,11 +25,15 @@ else hash=$(shasum -a 256 <"$tmp/pkg"); fi
 [ "${hash%% *}" = "$sha" ] || { echo 'Download inválido. / Checksum failed.' >&2; exit 1; }
 mkdir "$tmp/unpack"
 tar -xzf "$tmp/pkg" -C "$tmp/unpack"
+set -- "$tmp/unpack/"*
+[ "$#" = 1 ] && [ -f "$1/Instalar.command" ] || exit 1
+if [ "$client" = auto ]; then exec_dir=$1; "$exec_dir/Instalar.command"; exit; fi
+if [ "$client" != manual ]; then "$1/Instalar.command" "$client"; exit; fi
 dir="$root/$sha"
 if [ -e "$dir" ]; then
- cmp "$tmp/unpack/$app" "$dir/$app" || exit 1
+ cmp "$1/$app" "$dir/$app" || exit 1
 else
- mv "$tmp/unpack" "$dir"
+ mv "$1" "$dir"
 fi
 exe="$dir/$app"
 if [ "$app" = focus ]; then
@@ -52,10 +54,4 @@ LAUNCH
 chmod 700 "$tmp/start"
 mv "$tmp/start" "$dir/start"
 exe="$dir/start"
-case "$client" in
- codex) codex mcp add "$name" -- "$exe" "$mode";;
- claude) claude mcp add --scope user "$name" -- "$exe" "$mode";;
- gemini) gemini mcp add --scope user "$name" "$exe" "$mode";;
- manual) printf 'MCP command: %s\nArgument: %s\n' "$exe" "$mode";;
-esac
-echo "Reabra o agente. / Restart your agent."
+printf 'MCP command: %s\nArgument: %s\n' "$exe" "$mode"

@@ -4,16 +4,13 @@ umask 077
 app=recall
 name=recall
 mode=mcp
-client=${1:-codex}
-case "$client" in codex|claude|gemini|manual) ;; *) echo 'Use codex, claude, gemini ou manual.' >&2; exit 2;; esac
-if [ "$client" != manual ]; then
- command -v "$client" >/dev/null || { echo "Instale $client primeiro. / Install $client first." >&2; exit 1; }
- if "$client" mcp get "$name" >/dev/null 2>&1; then
-   echo "$name já configurado. / Already configured. $client mcp get $name" >&2; exit 1
- fi
-fi
+client=${1:-auto}
+case "$client" in
+ auto|codex|claude|gemini|antigravity|opencode|manual) ;;
+ *) echo "Cliente desconhecido. Use auto ou manual." >&2; exit 2;;
+esac
 case "$(uname -s)-$(uname -m)" in
- Linux-x86_64) file=recall-0.12.0-linux-x86_64.tar.gz; sha=bb4617fa5517ab2761ca5ddc8b9d51767b974613aa750b7a3102a935349179f9;;
+ Linux-x86_64) file=recall-0.12.0-linux-x86_64-completo.tar.gz; sha=6c9e40ff344da6de39080d62c23a18df63ba9de5b585d72327669a7cf4ed99a9;;
  *) echo "Sistema incompatível. / Unsupported platform." >&2; exit 1;;
 esac
 root="$HOME/.local/share/$name-native"
@@ -26,11 +23,15 @@ else hash=$(shasum -a 256 <"$tmp/pkg"); fi
 [ "${hash%% *}" = "$sha" ] || { echo 'Download inválido. / Checksum failed.' >&2; exit 1; }
 mkdir "$tmp/unpack"
 tar -xzf "$tmp/pkg" -C "$tmp/unpack"
+set -- "$tmp/unpack/"*
+[ "$#" = 1 ] && [ -f "$1/Instalar.command" ] || exit 1
+if [ "$client" = auto ]; then exec_dir=$1; "$exec_dir/Instalar.command"; exit; fi
+if [ "$client" != manual ]; then "$1/Instalar.command" "$client"; exit; fi
 dir="$root/$sha"
 if [ -e "$dir" ]; then
- cmp "$tmp/unpack/$app" "$dir/$app" || exit 1
+ cmp "$1/$app" "$dir/$app" || exit 1
 else
- mv "$tmp/unpack" "$dir"
+ mv "$1" "$dir"
 fi
 exe="$dir/$app"
 if [ "$app" = focus ]; then
@@ -51,10 +52,4 @@ LAUNCH
 chmod 700 "$tmp/start"
 mv "$tmp/start" "$dir/start"
 exe="$dir/start"
-case "$client" in
- codex) codex mcp add "$name" -- "$exe" "$mode";;
- claude) claude mcp add --scope user "$name" -- "$exe" "$mode";;
- gemini) gemini mcp add --scope user "$name" "$exe" "$mode";;
- manual) printf 'MCP command: %s\nArgument: %s\n' "$exe" "$mode";;
-esac
-echo "Reabra o agente. / Restart your agent."
+printf 'MCP command: %s\nArgument: %s\n' "$exe" "$mode"
